@@ -200,7 +200,7 @@ function ResultsScreen() {
   const start = useQuiz((s) => s.start);
   const openReview = useQuiz((s) => s.openReview);
   const reset = useQuiz((s) => s.reset);
-  const { correct, answered, total } = scoreOf(answers);
+  const { correct, answered, total, unanswered, answeredAccuracy } = scoreOf(answers);
   const missed = total - correct;
   const pct = Math.round((correct / total) * 100);
 
@@ -216,6 +216,11 @@ function ResultsScreen() {
             <span className="text-3xl text-muted">/{total}</span>
           </p>
           <p className="mt-3 text-lg text-muted">{pct}% correct</p>
+          {unanswered > 0 && answeredAccuracy !== null ? (
+            <p className="mt-1 text-sm text-muted">
+              {answeredAccuracy}% accuracy on {answered} answered questions
+            </p>
+          ) : null}
         </div>
         <div className="grid max-w-lg grid-cols-3 gap-3">
           <div className="rounded-lg border border-border bg-surface px-4 py-3">
@@ -296,7 +301,7 @@ function ReviewScreen() {
           Review · {correct}/{TOTAL}
         </p>
         <div className="flex flex-wrap gap-1 rounded-md border border-border bg-surface p-1">
-          {(["all", "wrong", "right", "unanswered"] as const).map((f) => (
+          {(["all", "wrong", "incorrect", "right", "unanswered"] as const).map((f) => (
             <button
               key={f}
               type="button"
