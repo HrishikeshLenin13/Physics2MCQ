@@ -158,6 +158,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         state.phase !== "play" ||
         state.mode === "study" ||
         state.checked ||
+        (action.power === 'fifty' && (!Number.isInteger(action.answer) || action.answer < 0 || action.answer > 3)) ||
         state.wallet < POWER_COST[action.power]
       )
         return state;
