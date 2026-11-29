@@ -8,9 +8,18 @@ export async function leaderboardRequest(body: unknown) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  const data = await response.json();
-  if (!response.ok)
-    throw new Error(data.error || "The shared leaderboard is temporarily unavailable.");
+  const unavailable = "The shared leaderboard is temporarily unavailable.";
+  let data;
+  try {
+    data = await response.json();
+  } catch {
+    // Gateways and hosting providers can return HTML or an empty body.
+    throw new Error(unavailable);
+  }
+  if (!response.ok) {
+    const detail = data?.error;
+    throw new Error(typeof detail === "string" && detail.trim() ? detail : unavailable);
+  }
   return data;
 }
 
