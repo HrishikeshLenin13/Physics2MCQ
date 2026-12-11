@@ -7,17 +7,20 @@ export function buildQuizReport(questions: readonly QuizQuestion[], answers: Rea
     if (!Number.isSafeInteger(question.id) || ids.has(question.id) || !question.choices.length || !Number.isInteger(question.answer) || question.answer < 0 || question.answer >= question.choices.length) throw new RangeError("Use unique question IDs and valid answer keys.");
     ids.add(question.id);
   }
-  const allResults = questions.map((question, index) => {
-    const value = answers[index];
-    const choice = Number.isInteger(value) && value !== null && value >= 0 && value < question.choices.length ? value : null;
-    return { questionId: question.id, selectedChoice: choice,
-      status: choice === null ? 'unanswered' : choice === question.answer ? 'correct' : 'incorrect' };
-  });
   if (questionIds && (new Set(questionIds).size !== questionIds.length || questionIds.some(id=>!ids.has(id)))) throw new RangeError("Export scope must contain unique known question IDs.");
   const selected = questionIds ? new Set(questionIds) : null;
-  const results = selected ? allResults.filter(result=>selected.has(result.questionId)) : allResults;
-  const correct = results.filter(result => result.status === 'correct').length;
-  const answered = results.filter(result => result.status !== 'unanswered').length;
+  let correct = 0;
+  let answered = 0;
+  const results: {questionId:number; selectedChoice:number|null; status:'correct'|'incorrect'|'unanswered'}[] = [];
+  for (const [index, question] of questions.entries()) {
+    if (selected && !selected.has(question.id)) continue;
+    const value = answers[index];
+    const choice = Number.isInteger(value) && value !== null && value >= 0 && value < question.choices.length ? value : null;
+    const status = choice === null ? 'unanswered' : choice === question.answer ? 'correct' : 'incorrect';
+    if (status !== 'unanswered') answered++;
+    if (status === 'correct') correct++;
+    results.push({ questionId: question.id, selectedChoice: choice, status });
+  }
   return { schemaVersion: 1, summary: {correct, answered, total:results.length, unanswered:results.length-answered,percentage:results.length ? Math.round(correct/results.length*100) : 0}, results };
 }
 

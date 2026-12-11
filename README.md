@@ -7,7 +7,7 @@ AP Physics 2 Unit 05.13 practice with the original 60 geometric optics questions
 - **Study desk:** select a choice, press **Check question**, see the correct answer, and retry missed questions. Optional shuffled order; no currency is spent or awarded.
 - **Streak climb:** a shuffled, non-repeating deck. Consecutive correct answers earn 10, 15, 20… points and HBOBS. A miss resets the next reward to 10.
 - **Three-heart challenge:** shuffled questions and the same growing rewards, with three lives.
-- **Classic quiz:** original-order questions, end-of-quiz scoring, review, retakes, and review downloads.
+- **Classic quiz:** original-order questions, end-of-quiz scoring, review, retakes, and JSON or CSV review downloads. A filtered export keeps the original question order.
 
 Game power-ups cost earned HBOBS: **50/50** (40), **Double charge** (100), and **Streak shield** (80). Purchases happen before checking. Checked answers lock and each question pays only once.
 
