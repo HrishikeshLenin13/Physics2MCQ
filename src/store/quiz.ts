@@ -103,7 +103,7 @@ export const useQuiz = create<QuizState>()(
         }),
     }),
     {
-      name: "optics-quiz-v1",
+      name: "waves-quiz-v1",
       storage: createJSONStorage(() => {
         if (typeof window === "undefined") {
           return {

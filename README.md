@@ -1,6 +1,6 @@
-# Optics Lab · Physics2MCQ
+# Waves Lab · Physics2MCQ
 
-AP Physics 2 Unit 05.13 practice with the original 60 geometric optics questions, answer letters, marked solutions, and diagrams.
+AP Physics 2 Unit 06.14 practice with the original 60 waves, sound, and physical optics questions, answer letters, marked solutions, and diagrams.
 
 ## Modes
 

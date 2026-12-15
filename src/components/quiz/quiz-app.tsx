@@ -67,11 +67,11 @@ function StartScreen() {
     <Shell>
       <div className="flex flex-1 flex-col justify-center gap-8">
         <p className="text-xs font-medium tracking-[0.18em] text-muted uppercase">
-          Unit 05.13
+          Unit 06.14
         </p>
         <div className="space-y-3">
           <h1 className="font-display text-4xl leading-tight text-fg sm:text-5xl">
-            Geometric Optics
+            Waves, Sound, and Physical Optics
           </h1>
           <p className="max-w-lg text-base text-muted">
             Sixty multiple-choice questions in original order. Choose an answer,

@@ -12,14 +12,14 @@ import {
 import { shuffleIds } from "./study-game";
 import { QUESTIONS } from "../data/questions";
 
-const PATH = `leaderboard/${process.env.LEADERBOARD_NAMESPACE || "optics-v1"}.json`;
+const PATH = `leaderboard/${process.env.LEADERBOARD_NAMESPACE || "waves-v1"}.json`;
 const COOKIE = "magnetism_player";
 const TTL = 24 * 60 * 60 * 1000;
 const headers = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 function secret() {
   const value = process.env.BLOB_READ_WRITE_TOKEN;
   if (!value) throw new Error("Shared leaderboard storage is not configured.");
-  return createHmac("sha256", value).update("optics-leaderboard-session-v1").digest();
+  return createHmac("sha256", value).update("waves-leaderboard-session-v1").digest();
 }
 function sign(value: unknown) {
   const body = Buffer.from(JSON.stringify(value)).toString("base64url");

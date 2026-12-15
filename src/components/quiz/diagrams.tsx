@@ -125,6 +125,13 @@ function Figure20() {
 }
 
 const MAP = {
+  waves6: () => <img src="/questions/waves/q6.png" alt="Original waves diagram for question 6" className="h-auto w-full max-w-sm mx-auto" />,
+  waves11: () => <img src="/questions/waves/q11.png" alt="Original waves diagram for question 11" className="h-auto w-full max-w-sm mx-auto" />,
+  waves12: () => <img src="/questions/waves/q12.png" alt="Original waves diagram for question 12" className="h-auto w-full max-w-sm mx-auto" />,
+  waves17: () => <img src="/questions/waves/q17.png" alt="Original waves diagram for question 17" className="h-auto w-full max-w-sm mx-auto" />,
+  waves18: () => <img src="/questions/waves/q18.png" alt="Original waves diagram for question 18" className="h-auto w-full max-w-sm mx-auto" />,
+  waves19: () => <img src="/questions/waves/q19.png" alt="Original waves diagram for question 19" className="h-auto w-full max-w-sm mx-auto" />,
+  waves20: () => <img src="/questions/waves/q20.png" alt="Original waves diagram for question 20" className="h-auto w-full max-w-sm mx-auto" />,
   optics21: () => <img src="/questions/optics/q21.png" alt="Original geometric optics diagram for question 21" className="h-auto w-full max-w-sm mx-auto" />,
   optics22: () => <img src="/questions/optics/q22.png" alt="Original geometric optics diagram for question 22" className="h-auto w-full max-w-sm mx-auto" />,
   optics35: () => <img src="/questions/optics/q35.png" alt="Original geometric optics diagram for question 35" className="h-auto w-full max-w-sm mx-auto" />,

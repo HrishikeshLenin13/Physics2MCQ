@@ -3,7 +3,7 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Optics Lab";
+const APP_NAME = "Waves Lab";
 const THEME_BOOT =
   "(function(){try{var t=localStorage.getItem('circuits-theme');if(t){var p=JSON.parse(t);if(p&&(p.state&&p.state.theme==='dark'||p==='dark')){document.documentElement.setAttribute('data-theme','dark');return}}}catch(e){}document.documentElement.setAttribute('data-theme','light');})();";
 
@@ -16,7 +16,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Study Unit 05.13 geometric optics with 60 questions, instant answer checks, streak games, HBOBS rewards, and power-ups.",
+          "Study Unit 06.14 waves, sound, and physical optics with 60 questions, instant answer checks, streak games, HBOBS rewards, and power-ups.",
       },
       { name: "theme-color", content: "#f3efe6" },
     ],
