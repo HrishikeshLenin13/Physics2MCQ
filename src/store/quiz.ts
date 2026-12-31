@@ -1,10 +1,10 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { buildQuizReport, selectQuizAnswer, clearQuizAnswer } from "../lib/quiz-report";
+import { clearQuizAnswer, quizReviewStatistics, selectQuizAnswer } from "../lib/quiz-report";
 import { QUESTIONS, TOTAL } from "@/data/questions";
 
 export type Phase = "start" | "quiz" | "results" | "review";
-export type Filter = "all" | "wrong" | "right" | "unanswered";
+export type Filter = "all" | "wrong" | "right" | "unanswered" | "incorrect";
 
 type QuizState = {
   phase: Phase;
@@ -119,6 +119,14 @@ export const useQuiz = create<QuizState>()(
 );
 
 export function scoreOf(answers: Array<number | null>) {
-  const { correct, answered, total } = buildQuizReport(QUESTIONS, answers).summary;
-  return { correct, answered, total };
+  const stats = quizReviewStatistics(QUESTIONS, answers);
+  return {
+    correct: stats.correct,
+    answered: stats.answered,
+    total: stats.total,
+    unanswered: stats.unanswered,
+    incorrect: stats.incorrect,
+    percentage: stats.percentage,
+    answeredAccuracy: stats.answeredAccuracy,
+  };
 }
